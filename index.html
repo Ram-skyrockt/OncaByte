@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OncaByte</title>
+<meta name="claude:search" content="The one-page website of OncaByte, a referral firm that connects established companies with AI developers who license company archives for model training. Visitors read how the referral process works, what data qualifies and how privacy is handled, then fill in a short intake form. Pale blue gradient with faint scattered data characters, a black cube jaguar logo with gold eyes, squared Chakra Petch headings and black and gold accents, in the style of a clean B2B landing page.">
+<meta name="description" content="OncaByte connects established companies with vetted AI developers who license real work data. One intake, the right buyers, no cost to you.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sky1:light-dark(#d4e0fb,#0f1a36);--sky2:light-dark(#e6edfd,#0a1024);--sky3:light-dark(#f6f8fe,#070a14);
+--glyph:light-dark(#4d62a0,#8fa6e8);
+--bg:light-dark(#ffffff,#080b14);--alt:light-dark(#f4f6fc,#0c1120);--card:light-dark(#ffffff,#11172a);
+--ink:light-dark(#0a0a0b,#eef0f6);--soft:light-dark(#4a5064,#a3aac0);--line:light-dark(#dfe3ee,#222a42);
+--gold:#edb83e;--goldd:#c98f1e;--goldl:#ffe48c;--goldink:light-dark(#8a5f0c,#f2c75a);
+--btn:light-dark(#0a0a0b,#edb83e);--btnink:light-dark(#f8f7f3,#0a0a0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Chakra Petch",Inter,sans-serif;margin:0;letter-spacing:-.01em}
+h1{font-weight:700;font-size:clamp(40px,5.6vw,66px);line-height:1.02;max-width:15ch}
+h2{font-weight:700;font-size:clamp(30px,3.6vw,44px);line-height:1.06;max-width:20ch}
+h3{font-weight:600;font-size:20px;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(72px,9vw,120px)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:58ch;margin-top:22px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;font:600 16px "Chakra Petch",sans-serif;letter-spacing:.01em;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;
+clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.btn:not(.main){clip-path:none}
+.btn.main{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:linear-gradient(180deg,var(--goldl),var(--gold) 55%,var(--goldd));border-color:var(--gold);color:#0a0a0b}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--sky1) 70%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,var(--glyph) 18%,transparent)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.logo{display:flex;align-items:center}.logo img{height:40px;width:auto;display:block}
+.logo .d,.fl .l{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .l{display:none}:root:not([data-theme=light]) .logo .d{display:block}}
+:root[data-theme=dark] .logo .l{display:none}:root[data-theme=dark] .logo .d{display:block}
+nav{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:500}
+nav a{text-decoration:none}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+.short{display:none}
+@media(max-width:860px){nav a:not(.btn){display:none}}
+@media(max-width:460px){.long{display:none}.short{display:inline}.logo img{height:32px}}
+
+/* sky: gradient + data glyphs */
+.sky{position:relative;isolation:isolate;background:
+radial-gradient(60% 70% at 50% 0%,color-mix(in srgb,var(--sky3) 70%,transparent),transparent 70%),
+linear-gradient(180deg,var(--sky1),var(--sky2) 55%,var(--sky3))}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000,#000 70%,transparent);mask-image:linear-gradient(180deg,#000,#000 70%,transparent)}
+.hero{padding-block:clamp(56px,8vw,104px) clamp(72px,9vw,120px);margin-top:-73px;padding-top:calc(73px + clamp(56px,7vw,96px))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,80px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 26px;margin:28px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--soft)}
+.ticks li{display:flex;align-items:center;gap:9px}
+.ticks li::before{content:"";width:8px;height:8px;background:var(--ink);flex:none}
+
+/* clipped card with pixels drifting off its top corners, like the logo */
+.card{position:relative;background:var(--card);border:1px solid var(--line);
+clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%,0 18px);box-shadow:0 30px 60px -30px rgba(30,50,110,.35)}
+.cardwrap{position:relative;padding:34px 26px 0}
+.px{position:absolute;inset:0;pointer-events:none}
+.px i{position:absolute;background:var(--ink)}
+.px i.g{background:var(--gold)}
+.card .top{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--soft)}
+.card .top b{font:600 14px "Chakra Petch",sans-serif;color:var(--ink)}
+.card dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px 16px;margin:0;padding:20px 24px;font-size:15px}
+.card dt{color:var(--soft)}.card dd{margin:0;font-weight:500}
+.steps{list-style:none;margin:0;padding:4px 24px 12px;border-top:1px solid var(--line)}
+.steps li{display:flex;align-items:center;gap:14px;padding:11px 0;font-size:15px;color:var(--soft)}
+.steps li span{flex:none;display:grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--line);font:600 13px "Chakra Petch",sans-serif}
+.steps li.done{color:var(--ink)}.steps li.done span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps li.now{color:var(--ink);font-weight:600}.steps li.now span{border-color:var(--gold);color:var(--goldink)}
+.steps em{margin-left:auto;font-style:normal;font:600 12.5px "Chakra Petch",sans-serif;color:#0a0a0b;background:var(--gold);padding:3px 9px}
+.note{padding:0 24px 20px;font-size:13px;color:var(--soft)}
+
+/* sections */
+.alt{background:var(--alt)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px}
+.head .lead{margin-top:0;max-width:44ch}
+.grid{display:grid;gap:clamp(28px,3vw,44px) clamp(24px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:960px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g4,.g3,.g2{grid-template-columns:minmax(0,1fr)}}
+.item{border-top:1.5px solid var(--ink);padding-top:20px}
+.item p{margin-top:10px;color:var(--soft);font-size:15.5px}
+.num .item b{display:flex;align-items:center;gap:12px;font:700 64px/1 "Chakra Petch",sans-serif;margin-bottom:18px}
+.num .item b::after{content:"";width:12px;height:12px;background:var(--gold);align-self:flex-start;margin-top:6px}
+.req{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px}
+.req span{border:1.5px solid var(--ink);padding:8px 16px;font:600 14.5px "Chakra Petch",sans-serif;background:var(--card)}
+.fine{margin-top:24px;font-size:14.5px;color:var(--soft);max-width:72ch}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* dark band */
+.dark{background:#0a0a0b;color:#eef0f6;position:relative;overflow:hidden}
+.dark .lead{color:#a8adbd}
+.dark .item{border-color:#2a2d36}
+.dark .item h3{color:var(--gold)}
+.dark .item p{color:#a8adbd}
+.dark .px i{background:var(--gold)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
+@media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font:600 19px/1.3 "Chakra Petch",sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;background:var(--ink);transition:transform .2s}
+details[open] summary::after{background:var(--gold);transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--soft);max-width:62ch}
+
+/* intake */
+.cta .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,80px);align-items:start}
+@media(max-width:900px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:clamp(22px,3vw,34px)}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:7px;font-size:14px;font-weight:600}
+label.full,form .row,#msg{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);padding:12px 14px;min-height:48px;width:100%;border-radius:0}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 55%,transparent)}
+textarea{min-height:112px;resize:vertical}
+form .row{margin-top:6px}
+#msg{font-size:14px;color:var(--soft);min-height:1.4em}
+.contact{margin-top:28px;font-size:15px;color:var(--soft)}
+
+footer{background:#0a0a0b;color:#a8adbd;padding-block:44px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px}
+footer img{height:34px;width:auto;display:block}
+footer nav{gap:24px;font-weight:400}
+footer nav a:hover{color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="OncaByte home">
+      <img class="l" src="assets/logo.svg" alt="OncaByte" width="790" height="189">
+      <img class="d" src="assets/logo-on-dark.svg" alt="OncaByte" width="790" height="189">
+    </a>
+    <nav aria-label="Main">
+      <a href="#qualify">What qualifies</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn main" href="#start"><span class="long">Check if your data qualifies</span><span class="short">Check your data</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="sky hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1>Your company's archive is worth more than storage costs.</h1>
+      <p class="lead">We connect established companies with vetted AI developers who license real work data to train their models. Tell us what you hold once. We match you to the buyers that fit, and they come to you directly.</p>
+      <div class="row">
+        <a class="btn main" href="#start">Check if your data qualifies</a>
+        <a class="btn" href="#how">See how it works</a>
+      </div>
+      <ul class="ticks">
+        <li>No files needed to start</li>
+        <li>Nothing shared without your written OK</li>
+        <li>No cost to you</li>
+      </ul>
+    </div>
+    <div class="cardwrap">
+      <div class="px" data-px="hero" aria-hidden="true"></div>
+      <div class="card" aria-label="Example referral status">
+        <div class="top"><span>Referral status</span><b>Confidential</b></div>
+        <dl>
+          <dt>Company</dt><dd>Engineering consultancy, 240 staff</dd>
+          <dt>Archive</dt><dd>14 years of CAD drawings and project files</dd>
+        </dl>
+        <ol class="steps">
+          <li class="done"><span>1</span>Intake received</li>
+          <li class="done"><span>2</span>Matched to a partner buyer</li>
+          <li class="now"><span>3</span>Waiting on your approval<em>In progress</em></li>
+          <li><span>4</span>Referral submitted</li>
+          <li><span>5</span>Buyer contacts you directly</li>
+        </ol>
+        <p class="note">Illustrative example, not a real company.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>Four steps, and you approve each one.</h2>
+      <p class="lead">You describe your records once. We do the matching and the paperwork, and nothing moves without your sign-off.</p>
+    </div>
+    <div class="grid g4 num">
+      <div class="item"><b>1</b><h3>Tell us what you have</h3><p>A five-minute intake: what kind of records, roughly how much, and how many years they cover. No files, no samples.</p></div>
+      <div class="item"><b>2</b><h3>We check the fit</h3><p>We compare your intake with what each partner buyer is looking for right now. If nothing fits, we say so plainly.</p></div>
+      <div class="item"><b>3</b><h3>You approve the referral</h3><p>We explain who we plan to refer you to. Only after you confirm in writing do we submit your details.</p></div>
+      <div class="item"><b>4</b><h3>The buyer talks to you</h3><p>Interested buyers contact you directly to discuss terms. Any agreement is between you and the buyer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="qualify" class="alt">
+  <div class="wrap">
+    <h2>If your team created it over years of real work, an AI developer may want it.</h2>
+    <div class="grid g3">
+      <div class="item"><h3>Design and engineering files</h3><p>CAD, BIM, drawings and project files from architecture, engineering, construction and manufacturing.</p></div>
+      <div class="item"><h3>Source code and dev history</h3><p>Private repositories, commit history, code reviews and issue trackers.</p></div>
+      <div class="item"><h3>Finance documents</h3><p>Reports, statements, analyses and internal financial archives, with personal data removed.</p></div>
+      <div class="item"><h3>Professional services records</h3><p>Proposals, SOPs, reports, templates and internal knowledge bases.</p></div>
+      <div class="item"><h3>Operations and logistics records</h3><p>Specifications, QA logs, workflows, shipping and maintenance records.</p></div>
+      <div class="item"><h3>Something else?</h3><p>Not sure whether yours counts? Send a short description and we'll tell you.</p></div>
+    </div>
+    <div class="req" aria-label="Basic requirements">
+      <span>50+ employees at peak</span><span>5+ years operating</span><span>Records mostly in English</span><span>You own the data or can license it</span>
+    </div>
+    <p class="fine">You need to own the data or hold the right to license it. Work delivered to clients may belong to them, so we check this early. Any personal data has to be removed before a licence, and the buyer will explain how.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Why companies work with us.</h2>
+    <div class="grid g4">
+      <div class="item"><h3>One intake, the right buyers</h3><p>Every buyer has its own forms, requirements and wishlist. You describe your archive once and we handle each submission.</p></div>
+      <div class="item"><h3>No cost to you</h3><p>You never pay us. When a deal closes, the buyer pays us a referral fee. We tell every company this at the start.</p></div>
+      <div class="item"><h3>We know what buyers want</h3><p>We track what each partner is looking for, so we only put you forward where your records are a real fit.</p></div>
+      <div class="item"><h3>Straight to the buyer</h3><p>Once we submit, buyers deal with you directly. You hear their terms first-hand and decide for yourself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="px" data-px="band" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>You decide what leaves the building.</h2>
+    <p class="lead">Your records are a business asset. We run the process like it.</p>
+    <div class="grid g3">
+      <div class="item"><h3>Written approval first</h3><p>Nothing about your company goes to any buyer until you confirm by email.</p></div>
+      <div class="item"><h3>Vetted buyers only</h3><p>We only refer to established AI developers we have a partner agreement with. Your details are never posted publicly.</p></div>
+      <div class="item"><h3>Only what's needed</h3><p>Each buyer receives what its intake asks for, nothing more.</p></div>
+      <div class="item"><h3>Every offer is yours to refuse</h3><p>Offers come from the buyer to you. You can say no to any of them, at any stage.</p></div>
+      <div class="item"><h3>No samples up front</h3><p>We never ask for files during intake. A description is enough to start.</p></div>
+      <div class="item"><h3>Privacy by default</h3><p>We handle personal data in line with the data-protection laws that apply to you and to each buyer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <h2>Buyers who are building AI.</h2>
+      <p class="lead">Our partners license real company data to teams training AI models. Some take a broad range of companies; others want one kind of data, such as engineering archives or source code. We match you to the ones that fit, and tell you who they are when you approve the referral.</p>
+      <div class="row">
+        <a class="btn main" href="#start">Check if your data qualifies</a>
+        <a class="btn" href="#faq">Read the FAQ</a>
+      </div>
+    </div>
+    <div class="cardwrap">
+      <div class="px" data-px="buyer" aria-hidden="true"></div>
+      <div class="card" aria-label="Example referral">
+        <div class="top"><span>Referral</span><b>Example</b></div>
+        <dl>
+          <dt>Company</dt><dd>Software firm, 18 years old</dd>
+          <dt>Data</dt><dd>Private code, tickets, internal docs</dd>
+          <dt>Fit</dt><dd>Two partner buyers</dd>
+          <dt>Approval</dt><dd>Confirmed by email</dd>
+          <dt>Status</dt><dd>Submitted</dd>
+        </dl>
+        <p class="note">Illustrative example, not a real company.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap faq">
+    <h2>Questions companies ask.</h2>
+    <div>
+      <details><summary>What exactly do you do?</summary><p>We find companies whose records are valuable for AI training, check that they qualify, and refer them to partner buyers who license that data. We handle the matching and the submission; the buyer handles the licence.</p></details>
+      <details><summary>Who buys this data?</summary><p>Established AI developers and data companies that train or supply models. We name the specific buyer when you approve a referral, before anything about your company is shared.</p></details>
+      <details><summary>Is my company's name shared?</summary><p>Not without your written approval. Once you approve a referral, the buyer receives your company name, a contact person and a description of your data.</p></details>
+      <details><summary>Do I have to send files to get started?</summary><p>No. The intake asks for a description only. Any samples are discussed later, directly with the buyer, under their terms.</p></details>
+      <details><summary>What does it cost?</summary><p>Nothing. If a deal closes, the buyer pays us a referral fee. You never pay us.</p></details>
+      <details><summary>Am I committed to anything?</summary><p>No. Approving a referral only lets a buyer contact you. You can decline any offer, at any point.</p></details>
+      <details><summary>What if our records include personal or client data?</summary><p>That's common. Personal data has to be removed or anonymized before a licence, and buyers explain how they handle it. Data you delivered to clients may belong to them, so we check ownership early.</p></details>
+      <details><summary>What if our data isn't a fit?</summary><p>We tell you straight away. Buyer wishlists change, so with your OK we may check back later.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sky cta" id="start">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h2>Find out whether buyers want what you have.</h2>
+      <p class="lead">Five minutes, no files. We reply within two business days.</p>
+      <p class="contact">Prefer email? Write to ramg@oncabyte.com</p>
+    </div>
+    <div class="card">
+      <form id="intake" novalidate>
+        <label>Your name<input id="f-name" name="name" required autocomplete="name"></label>
+        <label>Work email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+        <label>Company<input id="f-company" name="company" required autocomplete="organization"></label>
+        <label>Country<input id="f-country" name="country" autocomplete="country-name"></label>
+        <label>Employees at peak<select id="f-size" name="size"><option>Under 50</option><option selected>50 to 200</option><option>201 to 500</option><option>500+</option></select></label>
+        <label>Years operating<select id="f-years" name="years"><option>Under 5</option><option selected>5 to 10</option><option>10 to 20</option><option>20+</option></select></label>
+        <label class="full">What kind of records do you hold?<textarea id="f-data" name="data" placeholder="For example: 15 years of CAD drawings and project files from about 600 projects"></textarea></label>
+        <div class="row"><button class="btn main" type="submit">Check if my data qualifies</button></div>
+        <p id="msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-on-dark.svg" alt="OncaByte" width="790" height="189">
+    <nav aria-label="Footer"><a href="#how">How it works</a><a href="#qualify">What qualifies</a><a href="#faq">FAQ</a><a href="#start">Get started</a></nav>
+    <span>&copy; 2026 OncaByte</span>
+  </div>
+</footer>
+
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Faint scattered data characters over the sky gradient
+  const CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789[]{}<>/=+#%*';
+  const pick = () => CH[Math.floor(Math.random() * CH.length)];
+  document.querySelectorAll('.sky canvas').forEach(cv => {
+    const ctx = cv.getContext('2d');
+    let cells = [];
+    const draw = () => {
+      const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
+      cv.width = r.width * d; cv.height = r.height * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      const step = r.width < 600 ? 30 : 38, cols = Math.ceil(r.width / step), rows = Math.ceil(r.height / step);
+      cells = [];
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++)
+        if (Math.random() < .42) cells.push({ x: x * step + step / 2, y: y * step + step / 2, c: pick(), a: .05 + Math.random() * .13 });
+      paint();
+    };
+    const paint = () => {
+      const r = cv.getBoundingClientRect();
+      ctx.clearRect(0, 0, r.width, r.height);
+      ctx.font = '500 14px "Chakra Petch", ui-monospace, monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const col = getComputedStyle(cv.parentElement).getPropertyValue('--glyph').trim() || '#4d62a0';
+      ctx.fillStyle = col;
+      for (const k of cells) { ctx.globalAlpha = k.a; ctx.fillText(k.c, k.x, k.y); }
+      ctx.globalAlpha = 1;
+    };
+    const ro = new ResizeObserver(draw); ro.observe(cv);
+    document.fonts && document.fonts.ready.then(paint);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+    new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (!still) setInterval(() => {
+      for (let i = 0; i < Math.max(2, cells.length * .03); i++) { const k = cells[Math.floor(Math.random() * cells.length)]; if (k) k.c = pick(); }
+      paint();
+    }, 1400);
+  });
+
+  // Pixels peeling off the top corners, as in the logo: [x, y, size, gold?] relative to the corner
+  const SETS = {
+    hero:  { l: [[4,22,8],[-8,6,6],[14,4,5,1],[-4,-8,4],[22,-10,3]], r: [[2,20,9],[-12,4,7,1],[10,2,5],[-2,-10,5],[18,-6,3],[6,-20,3,1]] },
+    buyer: { l: [[2,18,7],[14,4,5],[-6,-4,4,1]], r: [[0,18,8],[12,2,6,1],[-6,-6,4],[16,-14,3]] },
+    band:  { l: [], r: [[60,60,10],[90,40,7],[70,20,5],[120,70,6],[110,24,4],[150,50,3]] }
+  };
+  document.querySelectorAll('[data-px]').forEach(el => {
+    const s = SETS[el.dataset.px]; if (!s) return;
+    const sq = (x, y, z, g, side) => `<i${g ? ' class="g"' : ''} style="${side}:${x}px;top:${y}px;width:${z}px;height:${z}px"></i>`;
+    el.innerHTML = s.l.map(([x, y, z, g]) => sq(x, y, z, g, 'left')).join('') + s.r.map(([x, y, z, g]) => sq(x, y, z, g, 'right')).join('');
+  });
+
+  // Intake form (preview: not connected to anything yet)
+  const f = document.getElementById('intake'), m = document.getElementById('msg');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const need = ['f-name', 'f-email', 'f-company'].filter(id => !document.getElementById(id).value.trim());
+    if (need.length) { m.textContent = 'Add your name, work email and company to continue.'; document.getElementById(need[0]).focus(); return; }
+    m.textContent = 'Preview only: this form is not connected yet, so nothing was sent.';
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
